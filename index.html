@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Vickttoria Mendes, 18 anos: vôlei, guitarra e estudos em Ciência da Computação.">
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Vickttoria Mendes | Portfólio</title>
+  <!-- Fontes do Google: Anton (títulos, cara de camisa de time) e DM Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap local (pasta bootstrap/) e nosso CSS por cima -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Barra que enche conforme a página é rolada -->
+<div class="progresso" id="progresso"></div>
+
+<!-- NAVBAR (Bootstrap) -->
+<nav class="navbar navbar-expand-lg fixed-top barra" data-bs-theme="dark" aria-label="Menu principal">
+  <div class="container">
+    <a class="navbar-brand marca" href="#inicio">Vickttoria <span>Mendes</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mim</a></li>
+        <li class="nav-item"><a class="nav-link" href="#volei">Vôlei</a></li>
+        <li class="nav-item"><a class="nav-link" href="#guitarra">Guitarra</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO / INTRODUÇÃO -->
+<section id="inicio" class="hero">
+  <!-- As 6 cordas da guitarra: clique (ou toque) em cada uma. O JS faz o som. -->
+  <div class="cordas" aria-hidden="true">
+    <button class="corda" data-freq="82.41" tabindex="-1"></button>
+    <button class="corda" data-freq="110" tabindex="-1"></button>
+    <button class="corda" data-freq="146.83" tabindex="-1"></button>
+    <button class="corda" data-freq="196" tabindex="-1"></button>
+    <button class="corda" data-freq="246.94" tabindex="-1"></button>
+    <button class="corda" data-freq="329.63" tabindex="-1"></button>
+  </div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 order-2 order-lg-1">
+        <p class="hero-oi">Oi, eu sou a</p>
+        <h1 class="hero-nome">Vickttoria<br>Mendes</h1>
+        <p class="hero-texto">Tenho 18 anos, estou no 2º semestre de Ciência da Computação e divido meu tempo entre linhas de código, quadra de vôlei e seis cordas de guitarra.</p>
+        <!-- Efeito de digitação (feito no js/script.js) -->
+        <p class="hero-digita">Sou <span id="digita"></span><span class="cursor">|</span></p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#sobre" class="btn btn-ambar btn-lg">Conhecer minha história</a>
+          <a href="#contato" class="btn btn-outline-light btn-lg">Falar comigo</a>
+        </div>
+        <p class="dica-cordas">Dica: clique nas linhas ao fundo e toque a guitarra.</p>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="slot slot-retrato">
+          <img src="img/foto-vickttoria.jpg" alt="Vickttoria Mendes, de óculos e cabelo cacheado, em foto preto e branco" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa decorativa que imita a rede de vôlei -->
+<div class="rede" aria-hidden="true"></div>
+
+<!-- SOBRE MIM -->
+<section id="sobre" class="secao secao-clara">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <h2 class="titulo">Sobre mim</h2>
+        <p>Meu nome é Vickttoria, tenho 18 anos e estou começando a minha jornada na tecnologia. No curso de Ciência da Computação, ainda no segundo semestre, estou aprendendo a transformar ideias em páginas, programas e soluções. Este portfólio é o meu trabalho final de Desenvolvimento Front-End para Web.</p>
+        <p>Fora da faculdade, duas paixões me movem: o vôlei, que me ensinou sobre equipe, disciplina e como levantar depois de um erro, e a guitarra, que me ensina paciência e dá voz ao que eu sinto.</p>
+        <p>Programar, jogar e tocar parecem coisas diferentes, mas têm o mesmo segredo: treinar um pouquinho todo dia.</p>
+        <!-- Números que "contam" quando aparecem na tela -->
+        <div class="row g-3 mt-3">
+          <div class="col-6 col-md-3"><div class="estat estat-1"><strong data-conta="18">0</strong><span>anos de idade</span></div></div>
+          <div class="col-6 col-md-3"><div class="estat estat-2"><strong data-conta="6">0</strong><span>cordas na guitarra</span></div></div>
+          <div class="col-6 col-md-3"><div class="estat estat-3"><strong data-conta="6">0</strong><span>jogadoras em quadra</span></div></div>
+          <div class="col-6 col-md-3"><div class="estat estat-4"><strong data-conta="2" data-sufixo="º">0</strong><span>semestre de Computação</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <!-- Bootstrap: Accordion com curiosidades -->
+        <div class="accordion" id="curiosidades">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1">O que estou estudando?</button></h3>
+            <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#curiosidades">
+              <div class="accordion-body">Ciência da Computação, 2º semestre. Já aprendi lógica de programação e agora estou conhecendo HTML, CSS, JavaScript e Bootstrap.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2">O que o vôlei me ensinou?</button></h3>
+            <div id="c2" class="accordion-collapse collapse" data-bs-parent="#curiosidades">
+              <div class="accordion-body">Que ninguém ganha sozinha. Cada ponto depende da recepção, do passe e do ataque. Em um projeto de programação é igual: o grupo inteiro precisa funcionar.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3">E a guitarra?</button></h3>
+            <div id="c3" class="accordion-collapse collapse" data-bs-parent="#curiosidades">
+              <div class="accordion-body">Ela me ensinou a repetir devagar até sair certo. Um acorde que parecia impossível hoje sai sem eu pensar. Com código também é assim.</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+          <!-- Bootstrap: badges -->
+          <span class="badge selo">18 anos</span>
+          <span class="badge selo">Ciência da Computação</span>
+          <span class="badge selo">Vôlei</span>
+          <span class="badge selo">Guitarra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÔLEI -->
+<section id="volei" class="secao secao-quadra">
+  <!-- Bola de vôlei decorativa: gira conforme você rola a página -->
+  <div class="bola" id="bola" aria-hidden="true"></div>
+  <div class="container">
+    <h2 class="titulo">Minha paixão pelo vôlei</h2>
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <p class="lead">Dentro da quadra eu me sinto no meu lugar. O vôlei é velocidade, confiança e confiar na pessoa ao seu lado. Gosto de cada parte: o saque, o toque de bola e a comemoração de um ponto suado.</p>
+        <p>Treinar me ensinou a lidar com a pressão e a seguir em frente depois de um ponto perdido. Levo isso para a faculdade, onde errar também faz parte de aprender.</p>
+      </div>
+      <div class="col-lg-5">
+        <!-- IMAGEM 2: foto jogando -->
+        <div class="slot slot-paisagem">
+          <img src="img/imagem-volei.jpg" alt="Jogadora de vôlei em quadra" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Destaque: Rosamaria -->
+    <div class="ido-card">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-md-5">
+          <!-- IMAGEM 3 (REAL): foto com a Rosamaria -->
+          <div class="slot slot-dupla">
+            <img src="img/foto-com-rosamaria.jpg" alt="Vickttoria ao lado da jogadora Rosamaria" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="col-md-7 ido-texto">
+          <h3>Minha jogadora favorita: Rosamaria</h3>
+          <p>Rosamaria é a jogadora que mais me inspira. Admiro a garra, a energia e a forma como ela entra em quadra para jogar cada bola como se fosse a última.</p>
+          <p>Encontrar com ela foi um dos dias mais felizes da minha vida, e essa foto é a lembrança que eu guardo com mais carinho.</p>
+          <span class="badge selo-amarelo">Ídolo dentro e fora da quadra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUITARRA -->
+<section id="guitarra" class="secao secao-guitarra">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <!-- IMAGEM 4 -->
+        <div class="slot slot-retrato">
+          <img src="img/imagem-guitarra.jpg" alt="Pessoa tocando guitarra elétrica" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <h2 class="titulo">Meu som: a guitarra</h2>
+        <p>Quando pego a guitarra, o resto do mundo fica em silêncio. Tocar é o meu jeito de relaxar depois de um dia cheio de aula, treino e código.</p>
+        <p>Ainda estou aprendendo, e é isso que torna tudo divertido: cada música nova é uma pequena vitória, parecida com ganhar um set.</p>
+        <div class="row g-3 mt-2">
+          <!-- Bootstrap: cards -->
+          <div class="col-sm-6"><div class="card cartao h-100"><div class="card-body"><h3 class="card-title h5">Para relaxar</h3><p class="card-text mb-0">Tocar me ajuda a desligar a cabeça depois dos estudos.</p></div></div></div>
+          <div class="col-sm-6"><div class="card cartao h-100"><div class="card-body"><h3 class="card-title h5">Para evoluir</h3><p class="card-text mb-0">Todo dia aprendo algo novo: um acorde, um riff, um ritmo.</p></div></div></div>
+        </div>
+        <!-- IMAGEM 5 -->
+        <div class="slot slot-faixa mt-4">
+          <img src="img/imagem-guitarra-detalhe.jpg" alt="Detalhe da guitarra" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="secao secao-clara">
+  <div class="container">
+    <h2 class="titulo">Galeria</h2>
+    <p class="mb-4">Quatro imagens que resumem o que eu mais gosto: a energia do vôlei, o som da guitarra e a tecnologia que estou aprendendo.</p>
+    <!-- Grid responsivo do Bootstrap: 2 colunas no celular, 4 no desktop -->
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="slot slot-quadrada"><span class="slot-txt"> bola de vôlei na quadra</span><img src="img/galeria-1.jpg" alt="Bola de vôlei" onerror="this.remove()"></div></div>
+      <div class="col-6 col-lg-3"><div class="slot slot-quadrada"><span class="slot-txt"> time de vôlei comemorando um ponto</span><img src="img/galeria-2.jpg" alt="Time de vôlei comemorando" onerror="this.remove()"></div></div>
+      <div class="col-6 col-lg-3"><div class="slot slot-quadrada"><span class="slot-txt"> guitarra elétrica sunburst apoiada em um amplificador</span><img src="img/galeria-3.jpg" alt="Guitarra" onerror="this.remove()"></div></div>
+      <div class="col-6 col-lg-3"><div class="slot slot-quadrada"><span class="slot-txt"> pessoa programando em um notebook</span><img src="img/galeria-4.jpg" alt="Pessoa programando em um notebook" onerror="this.remove()"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="secao secao-contato">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h2 class="titulo">Vamos conversar?</h2>
+        <p>Quer trocar ideia sobre tecnologia, vôlei ou música? Me manda uma mensagem. Vou adorar responder.</p>
+      </div>
+      <div class="col-lg-7">
+        <!-- Formulário Bootstrap com validação feita no js/script.js -->
+        <form id="form-contato" novalidate>
+          <div class="mb-3">
+            <label for="nome" class="form-label">Seu nome</label>
+            <input type="text" class="form-control" id="nome" required minlength="3">
+            <div class="invalid-feedback">Digite seu nome com pelo menos 3 letras.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Seu e-mail</label>
+            <input type="email" class="form-control" id="email" required>
+            <div class="invalid-feedback">Digite um e-mail válido, como nome@email.com.</div>
+          </div>
+          <div class="mb-3">
+            <label for="mensagem" class="form-label">Mensagem</label>
+            <textarea class="form-control" id="mensagem" rows="4" required minlength="10"></textarea>
+            <div class="invalid-feedback">Escreva uma mensagem com pelo menos 10 caracteres.</div>
+          </div>
+          <button type="submit" class="btn btn-ambar btn-lg">Enviar mensagem</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container text-center">
+    <p class="mb-1">Feito por Vickttoria Mendes, 18 anos · Ciência da Computação</p>
+    <p class="mb-0">Trabalho final de Desenvolvimento Front-End para Web</p>
+  </div>
+</footer>
+
+<!-- Botão de voltar ao topo (aparece ao rolar a página) -->
+<button class="topo" id="topo" aria-label="Voltar ao topo">↑</button>
+
+<!-- Bootstrap JS (menu, accordion) e nosso script -->
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
