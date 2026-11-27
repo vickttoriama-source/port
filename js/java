@@ -1,0 +1,206 @@
+// =========================================================
+// Portfólio da Vickttoria Mendes - JavaScript
+// =========================================================
+
+// ---------- 1. Troque pelo seu e-mail para o formulário funcionar ----------
+const MEU_EMAIL = "vickttoriama@gmail.com";
+
+// ---------- 2. Cordas da guitarra (Web Audio API) ----------
+// Cada corda tem uma frequência em data-freq (notas E A D G B E, afinação padrão)
+let audioCtx = null; // só criamos o áudio depois do primeiro clique (regra dos navegadores)
+
+function tocarNota(frequencia) {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const osc = audioCtx.createOscillator(); // gera o som
+  const volume = audioCtx.createGain();    // controla o volume
+
+  osc.type = "triangle";                   // timbre parecido com corda
+  osc.frequency.value = frequencia;
+  volume.gain.setValueAtTime(0.4, audioCtx.currentTime);
+  // o volume cai aos poucos, como uma corda que vai parando de soar
+  volume.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+
+  osc.connect(volume);
+  volume.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 1.8);
+}
+
+document.querySelectorAll(".corda").forEach(function (corda) {
+  corda.addEventListener("click", function () {
+    tocarNota(Number(corda.dataset.freq));
+
+    // reinicia a animação de vibração
+    corda.classList.remove("tocando");
+    void corda.offsetWidth; // truque para o navegador reiniciar a animação
+    corda.classList.add("tocando");
+  });
+});
+
+// ---------- 3. Rolagem: botão de topo e link ativo no menu ----------
+const botaoTopo = document.getElementById("topo");
+const secoes = document.querySelectorAll("main section[id]");
+const linksMenu = document.querySelectorAll(".navbar .nav-link");
+
+window.addEventListener("scroll", function () {
+  // mostra o botão de topo depois de rolar 500px
+  botaoTopo.classList.toggle("visivel", window.scrollY > 500);
+
+  // descobre em qual seção estamos
+  let atual = "";
+  secoes.forEach(function (secao) {
+    if (window.scrollY >= secao.offsetTop - 150) atual = secao.id;
+  });
+  // marca o link correspondente no menu
+  linksMenu.forEach(function (link) {
+    link.classList.toggle("active", link.getAttribute("href") === "#" + atual);
+  });
+});
+
+botaoTopo.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ---------- 4. Fechar o menu do celular ao clicar em um link ----------
+const menu = document.getElementById("menu");
+linksMenu.forEach(function (link) {
+  link.addEventListener("click", function () {
+    if (menu.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    }
+  });
+});
+
+// ---------- 5. Formulário de contato ----------
+const form = document.getElementById("form-contato");
+
+form.addEventListener("submit", function (evento) {
+  evento.preventDefault(); // não deixa a página recarregar
+
+  // checkValidity() usa as regras do HTML (required, minlength, type="email")
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated"); // o Bootstrap mostra os erros em vermelho
+    return;
+  }
+
+  // Monta um e-mail e abre o programa de e-mail da pessoa
+  const nome = document.getElementById("nome").value;
+  const email = document.getElementById("email").value;
+  const mensagem = document.getElementById("mensagem").value;
+  const assunto = encodeURIComponent("Contato pelo portfólio - " + nome);
+  const corpo = encodeURIComponent(mensagem + "\n\nDe: " + nome + " (" + email + ")");
+  window.location.href = "mailto:" + MEU_EMAIL + "?subject=" + assunto + "&body=" + corpo;
+
+  // Mostra confirmação e limpa o formulário
+  let aviso = document.getElementById("msg-ok");
+  if (!aviso) {
+    aviso = document.createElement("p");
+    aviso.id = "msg-ok";
+    aviso.className = "mt-3";
+    aviso.setAttribute("role", "status");
+    form.appendChild(aviso);
+  }
+  aviso.textContent = "Mensagem pronta! Confirme o envio no seu programa de e-mail.";
+  form.reset();
+  form.classList.remove("was-validated");
+});
+
+// =========================================================
+// 6. EFEITOS AO ROLAR A PÁGINA
+// =========================================================
+
+// ---------- 6.1 Marcar elementos para animar ----------
+// Em vez de escrever data-reveal em todo o HTML, escolhemos aqui quem anima e como.
+// "esquerda", "direita", "cima" e "zoom" são os tipos (veja o CSS, seção 13).
+const efeitos = [
+  [".hero .col-lg-7", "esquerda"],
+  [".hero .col-lg-5", "direita"],
+  ["#sobre .col-lg-6:first-child", "esquerda"],
+  ["#sobre .accordion-item", "cima"],
+  [".estat", "zoom"],
+  [".titulo", "cima"],
+  ["#volei .lead", "esquerda"],
+  ["#volei .slot-paisagem", "direita"],
+  [".ido-card", "zoom"],
+  ["#guitarra .slot-retrato", "esquerda"],
+  ["#guitarra .col-lg-7 > p", "direita"],
+  [".cartao", "zoom"],
+  ["#guitarra .slot-faixa", "cima"],
+  [".slot-quadrada", "zoom"],
+  ["#contato .col-lg-5 > p", "esquerda"],
+  ["#form-contato .mb-3", "cima"]
+];
+
+efeitos.forEach(function (par) {
+  document.querySelectorAll(par[0]).forEach(function (el, i) {
+    el.dataset.reveal = par[1];
+    el.style.setProperty("--atraso", (i * 0.12) + "s"); // um depois do outro (efeito cascata)
+  });
+});
+
+// ---------- 6.2 Observador: avisa quando o elemento entra na tela ----------
+const observador = new IntersectionObserver(function (entradas) {
+  entradas.forEach(function (entrada) {
+    if (!entrada.isIntersecting) return;
+    const el = entrada.target;
+    el.classList.add("visivel");
+    observador.unobserve(el); // anima só uma vez
+
+    // depois que terminou, tira o atraso para o hover não ficar lento
+    setTimeout(function () { el.style.setProperty("--atraso", "0s"); }, 1500);
+
+    // se for um número, começa a contagem
+    if (el.matches(".estat")) contar(el.querySelector("strong"));
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll("[data-reveal]").forEach(function (el) { observador.observe(el); });
+
+// ---------- 6.3 Contador animado (0 até o número) ----------
+function contar(el) {
+  const alvo = Number(el.dataset.conta);
+  const sufixo = el.dataset.sufixo || "";
+  let atual = 0;
+  const passo = setInterval(function () {
+    atual++;
+    el.textContent = atual + sufixo;
+    if (atual >= alvo) clearInterval(passo);
+  }, 900 / alvo);
+}
+
+// ---------- 6.4 Efeito de digitação no hero ----------
+const digita = document.getElementById("digita");
+const frases = [
+  "estudante de Ciência da Computação",
+  "apaixonada por vôlei",
+  "guitarrista em treino",
+  "fã número 1 da Rosamaria"
+];
+let fraseAtual = 0, letra = 0, apagando = false;
+
+function digitar() {
+  const frase = frases[fraseAtual];
+  letra += apagando ? -1 : 1;
+  digita.textContent = frase.slice(0, letra);
+
+  let espera = apagando ? 35 : 80;
+  if (!apagando && letra === frase.length) { apagando = true; espera = 1600; }      // terminou de escrever: espera
+  else if (apagando && letra === 0) { apagando = false; fraseAtual = (fraseAtual + 1) % frases.length; espera = 400; }
+  setTimeout(digitar, espera);
+}
+digitar();
+
+// ---------- 6.5 Barra de progresso, parallax da foto e bola girando ----------
+const barraProgresso = document.getElementById("progresso");
+const bola = document.getElementById("bola");
+const fotoHero = document.querySelector(".hero .slot img");
+
+window.addEventListener("scroll", function () {
+  const y = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  barraProgresso.style.width = (y / total * 100) + "%";   // 0% no topo, 100% no fim
+
+  if (fotoHero) fotoHero.style.setProperty("--parallax", (y * 0.08) + "px"); // foto desce mais devagar
+  if (bola) bola.style.transform = "rotate(" + (y * 0.4) + "deg)";            // bola gira ao rolar
+});
