@@ -1,0 +1,210 @@
+/* =========================================================
+   Portfólio da Vickttoria Mendes
+   Tema: vôlei (quadra azul, rede, bola) + guitarra (madeira, trastes, sunburst)
+   ========================================================= */
+
+/* ---------- 1. Variáveis (cores e fontes) ---------- */
+:root {
+  --madeira: #1a0f0a;      /* corpo de guitarra, bem escuro */
+  --madeira-2: #2e1a10;
+  --creme: #fff6e3;
+  --ambar: #ffb400;        /* amarelo da bola e do sunburst */
+  --laranja: #ff6a1a;      /* meio do sunburst */
+  --cereja: #d3261b;       /* borda do sunburst */
+  --quadra: #123fa8;       /* azul de quadra */
+  --quadra-escuro: #0a2468;
+  --texto-escuro: #2a1a12;
+  --fonte-titulo: "Anton", Impact, sans-serif;
+  --fonte-texto: "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font-family: var(--fonte-texto); line-height: 1.65; color: var(--texto-escuro); background: var(--creme); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: .02em; line-height: 1.1; }
+p { max-width: 68ch; }
+:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+
+/* Barra de progresso de leitura (topo da tela) */
+.progresso { position: fixed; top: 0; left: 0; height: 5px; width: 0; z-index: 2000; background: linear-gradient(90deg, var(--ambar), var(--laranja), var(--cereja)); }
+
+/* ---------- 3. Navbar ---------- */
+.barra { background: rgba(26, 15, 10, .92); backdrop-filter: blur(6px); border-bottom: 3px solid var(--ambar); }
+.marca { font-family: var(--fonte-titulo); font-size: 1.4rem; letter-spacing: .03em; }
+.marca span { color: var(--ambar); }
+.barra .nav-link { font-weight: 500; }
+.barra .nav-link:hover, .barra .nav-link.active { color: var(--ambar); }
+
+/* ---------- 4. Botões ---------- */
+.btn-ambar { background: var(--ambar); color: var(--madeira); font-weight: 700; border: 0; transition: transform .2s, box-shadow .2s; }
+.btn-ambar:hover { background: #ffc736; color: var(--madeira); transform: translateY(-3px); box-shadow: 0 8px 0 var(--cereja); }
+
+/* ---------- 5. Hero (sunburst de guitarra) ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff; padding: 130px 0 90px;
+  /* raios do sunburst saindo de trás da foto + brilho âmbar no centro */
+  background:
+    radial-gradient(circle at 72% 48%, rgba(255, 180, 0, .6), transparent 42%),
+    repeating-conic-gradient(from 0deg at 72% 48%, #9c3410 0 6deg, #73220a 6deg 12deg);
+}
+/* escurece o lado esquerdo e as bordas para o texto ficar legível */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(26,15,10,.92) 0%, rgba(26,15,10,.55) 55%, rgba(26,15,10,.15) 100%); }
+.hero-oi { font-size: 1.2rem; color: var(--ambar); font-weight: 700; margin-bottom: .2rem; }
+.hero-nome { font-size: clamp(3.4rem, 10vw, 7rem); text-transform: uppercase; margin-bottom: 1rem; text-shadow: 4px 4px 0 var(--cereja); }
+.hero-texto { font-size: 1.15rem; margin-bottom: .8rem; }
+.hero-digita { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.4rem; min-height: 1.9rem; }
+.hero-digita #digita { color: var(--ambar); }
+.cursor { color: var(--ambar); animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+.dica-cordas { margin-top: 1.2rem; font-size: .9rem; opacity: .85; }
+
+/* Cordas da guitarra */
+.cordas { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-evenly; z-index: 1; pointer-events: none; }
+.corda { display: block; width: 100%; height: 14px; padding: 0; border: 0; background: transparent; position: relative; pointer-events: auto; cursor: pointer; }
+.corda::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: linear-gradient(90deg, transparent, #ffe9b0 20%, #ffe9b0 80%, transparent); opacity: .7; }
+.corda.tocando::before { animation: vibrar .6s ease-out; }
+@keyframes vibrar {
+  0% { transform: scaleY(6); opacity: 1; } 25% { transform: scaleY(-4); }
+  50% { transform: scaleY(2.5); } 75% { transform: scaleY(-1.5); } 100% { transform: scaleY(1); opacity: .7; }
+}
+.hero .container { z-index: 2; pointer-events: none; }
+.hero .container a, .hero .container .slot { pointer-events: auto; }
+
+/* ---------- 6. Espaços de imagem ---------- */
+.slot {
+  position: relative; width: 100%; overflow: hidden; border-radius: 14px;
+  border: 3px dashed var(--ambar); background: rgba(255, 180, 0, .12);
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+}
+.slot:has(img) { border-style: solid; padding: 0; } /* quando a foto existe, a borda fica sólida */
+.slot-txt { font-size: .9rem; font-weight: 500; opacity: .9; }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot-retrato  { aspect-ratio: 4 / 5; }
+.slot-paisagem { aspect-ratio: 4 / 3; }
+.slot-faixa    { aspect-ratio: 16 / 9; }
+.slot-quadrada { aspect-ratio: 1 / 1; border-color: var(--quadra); background: rgba(18, 63, 168, .08); }
+.slot-dupla    { aspect-ratio: 4 / 5; height: 100%; min-height: 320px; border-radius: 0; border: 0; }
+.hero .slot-retrato { border-color: var(--ambar); box-shadow: 12px 12px 0 var(--cereja); }
+.hero .slot img { object-position: 50% 45%; transform: translateY(var(--parallax, 0px)) scale(1.12); } /* parallax: a foto se move devagar ao rolar */
+
+/* ---------- 7. Faixa da rede ---------- */
+.rede {
+  height: 46px; border-top: 6px solid #fff; border-bottom: 3px solid #fff; background-color: var(--madeira);
+  background-image: linear-gradient(rgba(255,255,255,.55) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.55) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* ---------- 8. Seções ---------- */
+.secao { position: relative; overflow: hidden; padding: 90px 0; }
+.secao > .container { position: relative; z-index: 1; }
+.titulo { position: relative; display: inline-block; font-size: clamp(2.2rem, 5vw, 3.4rem); text-transform: uppercase; margin-bottom: 1.6rem; padding-bottom: .4rem; }
+/* sublinhado que "desenha" quando o título aparece */
+.titulo::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; width: 0; background: var(--ambar); border-radius: 3px; transition: width .9s .3s ease; }
+.titulo.visivel::after, html:not(.js) .titulo::after { width: 100%; }
+
+.secao-clara { background: radial-gradient(circle at 90% 10%, #ffe2a8 0, transparent 35%), var(--creme); }
+.secao-clara .titulo { color: var(--cereja); }
+
+/* Vôlei: azul de quadra com as linhas brancas de marcação */
+.secao-quadra {
+  color: #fff; border-top: 8px solid #fff;
+  background:
+    linear-gradient(90deg, transparent calc(8% - 2px), rgba(255,255,255,.22) calc(8% - 2px) calc(8% + 2px), transparent calc(8% + 2px)),
+    linear-gradient(90deg, transparent calc(35% - 2px), rgba(255,255,255,.16) calc(35% - 2px) calc(35% + 2px), transparent calc(35% + 2px)),
+    linear-gradient(90deg, transparent calc(65% - 2px), rgba(255,255,255,.16) calc(65% - 2px) calc(65% + 2px), transparent calc(65% + 2px)),
+    linear-gradient(90deg, transparent calc(92% - 2px), rgba(255,255,255,.22) calc(92% - 2px) calc(92% + 2px), transparent calc(92% + 2px)),
+    radial-gradient(circle at 50% 0, #2a63e0 0, var(--quadra) 45%, var(--quadra-escuro) 100%);
+}
+.secao-quadra .titulo { color: #fff; }
+
+/* Guitarra: madeira com veios, brilho âmbar e faixa de trastes no topo */
+.secao-guitarra {
+  color: var(--creme); padding-top: 110px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 106, 26, .35), transparent 40%),
+    repeating-linear-gradient(90deg, #1a0f0a 0 18px, #22140d 18px 36px);
+}
+.secao-guitarra::before { /* braço da guitarra com trastes prateados */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 22px; z-index: 0;
+  background: repeating-linear-gradient(90deg, #d8d8d8 0 3px, #4a2c19 3px 90px);
+  border-bottom: 3px solid var(--ambar);
+}
+.secao-guitarra .titulo { color: var(--ambar); }
+
+/* Contato: sunburst cereja */
+.secao-contato { color: var(--creme); background: linear-gradient(135deg, #a8160e 0%, #4a0f0a 55%, var(--madeira) 100%); }
+.secao-contato .titulo { color: var(--ambar); }
+
+/* ---------- 9. Bola de vôlei (CSS puro) ---------- */
+.bola {
+  position: absolute; top: 40px; right: 4%; width: clamp(90px, 12vw, 160px); aspect-ratio: 1; border-radius: 50%; z-index: 0;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.55), transparent 38%),
+    conic-gradient(#ffd23f 0 60deg, #1f4fd1 60deg 120deg, #fff 120deg 180deg, #ffd23f 180deg 240deg, #1f4fd1 240deg 300deg, #fff 300deg 360deg);
+  box-shadow: inset -10px -12px 24px rgba(0,0,0,.35), 0 18px 30px rgba(0,0,0,.35);
+}
+
+/* ---------- 10. Componentes ---------- */
+.selo { background: var(--quadra); color: #fff; font-size: .95rem; padding: .55em .9em; }
+.selo-amarelo { background: var(--ambar); color: var(--madeira); font-size: .95rem; padding: .55em .9em; }
+.accordion-item { border-color: var(--quadra); }
+.accordion-button:not(.collapsed) { background: #ffe0a0; color: var(--texto-escuro); box-shadow: none; }
+.accordion-button:focus { box-shadow: 0 0 0 .2rem rgba(255, 180, 0, .5); }
+
+/* Estatísticas */
+.estat { height: 100%; padding: 1rem .8rem; border-radius: 12px; color: #fff; text-align: center; box-shadow: 5px 5px 0 var(--madeira); }
+.estat strong { display: block; font-family: var(--fonte-titulo); font-weight: 400; font-size: 2.6rem; line-height: 1; }
+.estat span { font-size: .85rem; line-height: 1.2; display: block; margin-top: .3rem; }
+.estat-1 { background: var(--cereja); } .estat-2 { background: var(--laranja); }
+.estat-3 { background: var(--quadra); } .estat-4 { background: var(--madeira); color: var(--ambar); }
+
+.cartao { background: var(--madeira-2); color: var(--creme); border: 1px solid rgba(255, 180, 0, .5); transition: box-shadow .25s, border-color .25s; }
+.cartao:hover { border-color: var(--ambar); box-shadow: 0 0 0 3px rgba(255, 180, 0, .35), 0 10px 24px rgba(0,0,0,.4); }
+.cartao .card-title { color: var(--ambar); font-family: var(--fonte-texto); font-weight: 700; }
+
+.ido-card { background: var(--madeira); color: var(--creme); border-radius: 14px; overflow: hidden; border: 4px solid var(--ambar); box-shadow: 10px 10px 0 rgba(0,0,0,.3); }
+.ido-texto { padding: 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+.ido-texto h3 { color: var(--ambar); font-size: 2rem; text-transform: uppercase; }
+
+/* Galeria: zoom suave na foto ao passar o mouse */
+.slot-quadrada { transition: transform .3s, box-shadow .3s; }
+.slot-quadrada img { transition: transform .5s; }
+.slot-quadrada:hover img { transform: scale(1.08); }
+
+/* ---------- 11. Formulário ---------- */
+.form-label { font-weight: 700; }
+.form-control { background: rgba(26,15,10,.75); color: var(--creme); border: 1px solid rgba(255, 180, 0, .6); }
+.form-control:focus { background: rgba(26,15,10,.9); color: #fff; border-color: var(--ambar); box-shadow: 0 0 0 .2rem rgba(255, 180, 0, .35); }
+#msg-ok { color: var(--ambar); font-weight: 700; }
+
+/* ---------- 12. Rodapé e topo ---------- */
+.rodape { background: #0d0705; color: var(--creme); padding: 2rem 0; border-top: 6px solid var(--cereja); }
+.topo { position: fixed; right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--ambar); color: var(--madeira); font-size: 1.4rem; font-weight: 700; display: none; z-index: 1000; box-shadow: 0 4px 0 var(--cereja); }
+.topo.visivel { display: block; }
+
+/* ---------- 13. ANIMAÇÕES AO ROLAR ----------
+   O JS coloca data-reveal nos elementos e, quando entram na tela, a classe .visivel.
+   Só escondemos se o JS estiver ativo (html.js), para o site nunca ficar em branco. */
+.js [data-reveal] { opacity: 0; transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--atraso, 0s); }
+.js [data-reveal="esquerda"] { transform: translateX(-70px); }
+.js [data-reveal="direita"]  { transform: translateX(70px); }
+.js [data-reveal="cima"]     { transform: translateY(45px); }
+.js [data-reveal="zoom"]     { transform: scale(.8) rotate(-3deg); }
+.js [data-reveal].visivel    { opacity: 1; transform: none; }
+
+/* ---------- 14. Responsivo ---------- */
+@media (max-width: 991px) {
+  .hero { padding-top: 110px; }
+  .hero::after { background: linear-gradient(180deg, rgba(26,15,10,.4), rgba(26,15,10,.85)); }
+  .secao { padding: 64px 0; }
+  .ido-texto { padding: 1.5rem; }
+  .slot-dupla { min-height: 0; }
+  .hero .slot-retrato { max-width: 320px; margin: 0 auto; box-shadow: 8px 8px 0 var(--cereja); }
+}
+
+/* Quem prefere menos movimento vê tudo parado */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .corda.tocando::before, .cursor { animation: none; }
+}
